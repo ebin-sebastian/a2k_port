@@ -13,6 +13,17 @@ export interface Project {
 
 export const projects: Project[] = [
     {
+        id: "madhubale",
+        title: "MADHUBALE | Rakhooo X Daszi X Muthu",
+        category: "Direction",
+        description: "A Music Video for the song Madhubale by artists Rakhooo and Daszi.",
+        role: "Direction",
+        videoUrl: "https://www.youtube.com/watch?v=1vdqV1AeKn8",
+        thumbnailUrl: "/assets/videos/MADHUBALE ｜ Rakhooo X Daszi X Muthu.mp4",
+        featured: true,
+        duration: "2:47"
+    },
+    {
         id: "alboe",
         title: "ALBOE IS COMING - ARE YOU READY?",
         category: "Direction & Writing",

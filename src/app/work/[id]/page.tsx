@@ -73,14 +73,16 @@ export default function ProjectPage({ params }: { params: Promise<{ id: string }
     const plyrOptions = useMemo(() => {
         return {
             autoplay: false,
+            ratio: '16:9',
             controls: ['play-large', 'play', 'progress', 'current-time', 'mute', 'volume', 'captions', 'settings', 'pip', 'airplay', 'fullscreen'],
             settings: ['captions', 'quality', 'speed', 'loop'],
             youtube: {
-                noCookie: true,
+                noCookie: false,
                 rel: 0,
                 showinfo: 0,
                 iv_load_policy: 3,
-                modestbranding: 1
+                modestbranding: 1,
+                customControls: true
             },
             vimeo: {
                 byline: false,
@@ -131,10 +133,11 @@ export default function ProjectPage({ params }: { params: Promise<{ id: string }
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 1, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                        className="relative aspect-video rounded-sm overflow-hidden bg-zinc-900 shadow-2xl shadow-black/50 mb-16"
+                        className="relative aspect-video rounded-sm overflow-hidden bg-zinc-900 shadow-2xl shadow-black/50 mb-16 [&_.plyr]:h-full [&_.plyr]:w-full"
                     >
                         {plyrSource ? (
                             <Plyr
+                                key={project.id}
                                 source={plyrSource}
                                 options={plyrOptions}
                             />
