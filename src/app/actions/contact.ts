@@ -1,6 +1,9 @@
 "use server";
 
 import { z } from "zod";
+import { Resend } from "resend";
+
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const contactSchema = z.object({
     name: z.string().min(2, "Name must be at least 2 characters"),
@@ -25,10 +28,30 @@ export async function submitContactForm(prevState: any, formData: FormData) {
 
     try {
         const validatedData = contactSchema.parse(rawData);
-        
-        // This is where you would normally send the email or save to DB
-        console.log("Form validated on server:", validatedData);
-        
+
+        const { error } = await resend.emails.send({
+            from: "Portfolio Contact <onboarding@resend.dev>",
+            to: ["sendittoakshay@gmail.com"],
+            replyTo: validatedData.email,
+            subject: `New Inquiry: ${validatedData.project} from ${validatedData.name}`,
+            html: `
+                <h2>New Contact Form Submission</h2>
+                <p><strong>Name:</strong> ${validatedData.name}</p>
+                <p><strong>Email:</strong> ${validatedData.email}</p>
+                <p><strong>Inquiry Type:</strong> ${validatedData.project}</p>
+                <p><strong>Message:</strong></p>
+                <p>${validatedData.message.replace(/\n/g, "<br/>")}</p>
+            `,
+        });
+
+        if (error) {
+            console.error("Resend error:", error);
+            return {
+                success: false,
+                message: "Failed to send message. Please try again later.",
+            };
+        }
+
         return {
             success: true,
             message: "Thank you for reaching out. Your vision has been received.",
